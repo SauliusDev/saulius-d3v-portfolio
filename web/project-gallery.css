@@ -1,0 +1,61 @@
+/* Scoped ports of 21st's Thumbnail Slider (uilayout.contact) and Flip Gallery
+   (minhxthanh). Keep their filmstrip / split-flap presentation, with local
+   project assets, responsive sizing, and no full-screen demo wrappers. */
+.og21-gallery { width: 100%; min-width: 0; }
+.og21-viewport { overflow: hidden; border-radius: 8px; touch-action: pan-y pinch-zoom; }
+.og21-track { display: flex; gap: 8px; }
+.og21-slide { flex: 0 0 100%; min-width: 0; height: clamp(350px, 42vw, 640px); }
+.og21-slide img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; user-select: none; -webkit-user-drag: none; }
+.og21-thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 8px; margin-top: 8px; scrollbar-width: thin; }
+.og21-thumb { flex: 0 0 15%; min-width: 70px; height: 96px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: transparent; opacity: .2; cursor: pointer; }
+.og21-thumb[aria-current="true"], .og21-thumb:hover { opacity: 1; }
+.og21-thumb img { height: 100%; width: 100%; object-fit: contain; border-radius: 8px; }
+.og21-controls { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+.og21-caption { margin-right: auto; color: var(--muted); font: 12px/1.5 Inter, sans-serif; }
+.og21-count { color: var(--muted); font: 11px 'DM Mono', monospace; margin-right: 8px; }
+.og21-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--text); opacity: .75; cursor: pointer; touch-action: manipulation; }
+.og21-controls button:hover { opacity: 1; }
+.og21-controls button:active { transform: scale(.95); }
+.og21-controls button:disabled { opacity: .2; cursor: default; }
+.og21-controls svg { width: 20px; height: 20px; }
+.og21-gallery button:focus-visible, .og21-gallery:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.og21-flip-shell { padding: 8px; background: rgb(255 255 255 / .075); border: 1px solid rgb(255 255 255 / .25); }
+.og21-flip { position: relative; width: 100%; height: auto; aspect-ratio: 16/10; max-height: 600px; perspective: 800px; overflow: hidden; touch-action: pan-y pinch-zoom; }
+.og21-flip > [data-gallery-image] { position: absolute; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.og21-flip > [hidden] { display: none; }
+.og21-flip::after { content: ''; position: absolute; z-index: 5; top: 50%; left: 0; width: 100%; height: 4px; background: black; transform: translateY(-50%); pointer-events: none; }
+.og21-flap { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; backface-visibility: hidden; pointer-events: none; background: var(--bg); }
+.og21-flap-top { top: 0; transform-origin: bottom; }
+.og21-flap-bottom { bottom: 0; transform-origin: top; }
+.og21-flap img { position: absolute; width: 100%; height: 200%; object-fit: contain; }
+.og21-flap-top img { top: 0; }
+.og21-flap-bottom img { bottom: 0; }
+/* Integration polish is restricted to the shortlisted Thumbnail Slider preview.
+   The Flip Gallery and current/default gallery retain their existing look. */
+.gallery-preview-switcher-compact { align-items: center; gap: 16px; margin-bottom: 14px; }
+.gallery-preview-switcher-compact > span { margin-right: auto; color: var(--text); font: 11px 'DM Mono', monospace; }
+.gallery-preview-switcher-compact > span i { color: var(--muted); font-style: normal; }
+.gallery-preview-switcher-compact a { min-height: 32px; padding: 6px 0; border: 0; border-radius: 0; color: var(--muted); font-size: 10px; }
+.og21-gallery[data-variant="filmstrip"] .og21-viewport { border: 1px solid var(--border); background: var(--panel); border-radius: 6px; }
+.og21-gallery[data-variant="filmstrip"] .og21-slide { height: auto; aspect-ratio: 16 / 10; max-height: 640px; }
+.og21-gallery[data-variant="filmstrip"] .og21-slide img { border-radius: 0; }
+.og21-gallery[data-variant="filmstrip"] .og21-thumbs { margin-top: 12px; gap: 10px; padding: 4px 2px 8px; scrollbar-color: var(--border) transparent; }
+.og21-gallery[data-variant="filmstrip"] .og21-thumb { flex-basis: clamp(80px, 15%, 148px); height: auto; aspect-ratio: 16 / 10; padding: 3px; border: 1px solid transparent; border-radius: 5px; opacity: .5; }
+.og21-gallery[data-variant="filmstrip"] .og21-thumb img { border-radius: 2px; }
+.og21-gallery[data-variant="filmstrip"] .og21-thumb[aria-current="true"] { border-color: var(--accent); opacity: 1; background: var(--panel); }
+.og21-gallery[data-variant="filmstrip"] .og21-thumb:hover { opacity: 1; }
+.og21-gallery[data-variant="filmstrip"] .og21-controls { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border); gap: 8px; }
+.og21-gallery[data-variant="filmstrip"] .og21-caption { font: 11px/1.5 'DM Mono', monospace; }
+.og21-gallery[data-variant="filmstrip"] .og21-controls button { border: 1px solid var(--border); border-radius: 5px; background: var(--panel); opacity: 1; }
+.og21-gallery[data-variant="filmstrip"] .og21-controls button:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 760px) {
+  .og21-slide { height: 300px; }
+  .og21-thumb { flex-basis: 24%; height: 72px; }
+  .og21-caption { font-size: 11px; }
+  .og21-flip { aspect-ratio: 4/3; }
+  .gallery-preview-switcher-compact { gap: 10px 16px; }
+  .gallery-preview-switcher-compact > span { flex-basis: 100%; }
+  .og21-gallery[data-variant="filmstrip"] .og21-slide { height: auto; aspect-ratio: 4 / 3; }
+  .og21-gallery[data-variant="filmstrip"] .og21-thumb { flex-basis: 80px; height: auto; }
+  .og21-gallery[data-variant="filmstrip"] .og21-caption { max-width: 50%; font-size: 10px; }
+}

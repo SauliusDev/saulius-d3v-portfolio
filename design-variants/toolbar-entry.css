@@ -1,0 +1,33 @@
+/* For a host without Tailwind: load utilities without global Preflight. */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "tw-animate-css";
+@import "./toolbar-tokens.css";
+@source "./toolbar.tsx";
+@source "./reference-color-picker.tsx";
+@source "./variant-options.tsx";
+@source "./morph-gallery.tsx";
+@source "./ui";
+
+@layer base {
+  :is(.paper-demo-control, .paper-demo-menu),
+  :is(.paper-demo-control, .paper-demo-menu) :where(*, ::before, ::after) {
+    box-sizing: border-box;
+    border-style: solid;
+    border-width: 0;
+    border-color: var(--border);
+  }
+  :is(.paper-demo-control, .paper-demo-menu) {
+    font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  :is(.paper-demo-control, .paper-demo-menu) :where(button, input, h2, p) {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+  }
+  :is(.paper-demo-control, .paper-demo-menu) :where(button, input) {
+    background-color: transparent;
+  }
+}

@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { Analytics } from "./components/analytics";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saulius-d3v-portfolio.vercel.app"),
+  metadataBase: new URL("https://saulius-portfolio.pages.dev"),
   title: {
     default: "saulius d3v",
     template: "%s | saulius d3v",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title: "saulius d3v",
     description:
       "Freelance software portfolio for SaaS, automation, AI agents, mobile apps, and data systems.",
-    url: "https://saulius-d3v-portfolio.vercel.app",
+    url: "https://saulius-portfolio.pages.dev",
     siteName: "saulius d3v",
     images: [
       {

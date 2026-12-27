@@ -1,0 +1,40 @@
+.portfolio-morph-gallery {
+  aspect-ratio: var(--gallery-ratio);
+  max-height: var(--gallery-max-height);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 5px);
+  background: var(--panel);
+  color: white;
+  touch-action: pan-y pinch-zoom;
+}
+
+.morph-slide {
+  object-fit: contain;
+  background: var(--panel);
+  opacity: 0;
+  transition: opacity var(--image-reveal);
+}
+.morph-slide[data-layer="previous"] {
+  z-index: 1;
+  opacity: 1;
+}
+.morph-slide[data-layer="current"] {
+  z-index: 2;
+  opacity: 1;
+}
+@starting-style {
+  .morph-slide[data-layer="current"] { opacity: 0; }
+}
+
+.portfolio-morph-gallery button {
+  border-style: solid;
+}
+
+.portfolio-morph-gallery:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .morph-slide { transition: none; }
+}

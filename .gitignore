@@ -1,4 +1,9 @@
 node_modules
+# Private working notes and original reference material; back up privately.
+/_workspace/
+# Generated frontend bundles, including nested previews.
+**/dist/
+/design-variants/dist/
 .next
 out
 .env*.local

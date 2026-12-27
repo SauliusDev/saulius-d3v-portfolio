@@ -4,14 +4,16 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "web",
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/projects/:slug",
-      "destination": "/index.html"
+      "source": "/",
+      "destination": "https://saulius-portfolio.pages.dev/",
+      "permanent": false
     },
     {
-      "source": "/projects",
-      "destination": "/index.html"
+      "source": "/:path*",
+      "destination": "https://saulius-portfolio.pages.dev/:path*",
+      "permanent": false
     }
   ]
 }

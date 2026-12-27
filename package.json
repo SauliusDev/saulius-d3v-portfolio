@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "python3 -m http.server 8000 -d web",
+    "dev": "npm --prefix design-variants run dev -- --config portfolio.config.mjs",
     "build": "node --check web/projects-data.js && node --check web/portfolio.js",
     "start": "python3 -m http.server 8000 -d web"
   },
